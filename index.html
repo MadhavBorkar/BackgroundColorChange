@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Background Color Changer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+    transition:background-color .4s ease;
+    background:#f4f4f4;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    margin-bottom:25px;
+    color:#333;
+    font-size:2rem;
+}
+
+p{
+    margin-bottom:20px;
+    color:#666;
+}
+
+.colors{
+    display:grid;
+    grid-template-columns:repeat(5,100px);
+    gap:20px;
+    padding:30px;
+    background:#ffffff;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.color{
+    width:100px;
+    height:100px;
+    border-radius:15px;
+    cursor:pointer;
+    border:3px solid #fff;
+    transition:all .3s ease;
+}
+
+.color:hover{
+    transform:scale(1.1);
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+#red{background:#ff3b30;}
+#green{background:#34c759;}
+#blue{background:#007aff;}
+#yellow{background:#ffd60a;}
+#orange{background:#ff9500;}
+#purple{background:#af52de;}
+#pink{background:#9d112b;}
+#cyan{background:#cd19a3;}
+#black{background:#000000;}
+#white{
+    background:#ffffff;
+    border:3px solid #999;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Background Color Changer</h1>
+
+    <div class="colors">
+        <div class="color" id="red"></div>
+        <div class="color" id="green"></div>
+        <div class="color" id="blue"></div>
+        <div class="color" id="yellow"></div>
+        <div class="color" id="orange"></div>
+
+        <div class="color" id="purple"></div>
+        <div class="color" id="pink"></div>
+        <div class="color" id="cyan"></div>
+        <div class="color" id="black"></div>
+        <div class="color" id="white"></div>
+    </div>
+</div>
+
+<script>
+const colors = document.querySelectorAll(".color");
+
+colors.forEach((box) => {
+    box.addEventListener("click", () => {
+        const bgColor = getComputedStyle(box).backgroundColor;
+        document.body.style.backgroundColor = bgColor;
+    });
+});
+</script>
+
+</body>
+</html>
